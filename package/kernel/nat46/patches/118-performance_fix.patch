@@ -79,7 +79,7 @@ Date: Fri Dec 17 13:37:15 2021 -0800
    iph->daddr = v4daddr;
    iph->protocol = proto;
 -  *((__be16 *)iph) = htons((4 << 12) | (5 << 8) | (tos & 0xff));
-+  *((__be16 *)iph) = htons((4 << 12) | (5 << 8) | ((ver_class_flow >> 20) & 0xff));
++  *((__be16 *)iph) = htons((4 << 12) | (5 << 8) | (ip_tos_ignore ? 0 : ((ver_class_flow >> 20) & 0xff)));
    iph->frag_off = frag_off;
    iph->id = id;
    iph->tot_len = htons( l3_payload_len + IPV4HDRSIZE );
